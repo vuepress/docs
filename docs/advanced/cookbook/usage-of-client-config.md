@@ -107,7 +107,18 @@ Since v2.0.0-rc.32, VuePress no longer sets the [scrollBehavior](https://router.
 
 Because the router no longer uses a `scrollBehavior` option, setting `router.options.scrollBehavior` in the `enhance` function has no effect. If your theme or plugin read or wrapped it (for example, to delay scrolling until a page transition finishes), migrate to `useScrollRestoration` with `manual: true` and call the returned `scroll()` after your content is ready, or scroll manually in the [onContentUpdated](../../reference/client-api.md#oncontentupdated) hook.
 
-The experimental API requires vue-router `^5.4.0`, which is the dependency range of VuePress 2.0.0-rc.32. Themes and plugins that use it should declare `vue-router` as a peer dependency.
+Since v2.0.0-rc.33, you can skip the default scroll restoration for a single navigation, e.g. when you only want to update the hash of the active header link without moving the viewport. Wrap the route location with [`withoutScrollRestoration`](../../reference/client-api.md#withoutscrollrestoration):
+
+```ts
+router.replace(
+  withoutScrollRestoration({
+    path: router.currentRoute.value.path,
+    hash: '#foo',
+  }),
+)
+```
+
+The experimental API requires vue-router `^5.5.1`, which is the dependency range of VuePress 2.0.0-rc.33. Themes and plugins that use it should declare `vue-router` as a peer dependency.
 
 ## setup
 

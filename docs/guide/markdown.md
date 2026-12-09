@@ -22,7 +22,7 @@ Embedded by markdown-it:
 You might have noticed that, a `¶` anchor is displayed when you hover the mouse on the headers of each section. This means you can click the header to jump to the corresponding section directly.
 
 ::: tip
-This header anchors extension is supported by [markdown-it-anchor](https://github.com/valeriangalliat/markdown-it-anchor).
+Since v2.0.0-rc.33, this header anchors extension is powered by [@mdit/plugin-anchor](https://mdit-plugins.github.io/anchor.html).
 
 Config reference: [markdown.anchor](../reference/config.md#markdown-anchor)
 :::
@@ -125,7 +125,7 @@ VuePress 2 is out :tada: !
 VuePress 2 is out :tada: !
 
 ::: tip
-This emoji extension is supported by [markdown-it-emoji](https://github.com/markdown-it/markdown-it-emoji).
+Since v2.0.0-rc.33, the emoji extension is powered by [@mdit/plugin-emoji](https://mdit-plugins.github.io/emoji.html).
 
 Config reference: [markdown.emoji](../reference/config.md#markdown-emoji)
 :::
@@ -166,13 +166,13 @@ You can specify the title of the code block by adding a `title` key-value mark i
 
 ````md
 ```ts title=".vuepress/config.ts"
-import { themeDefault } from '@vuepress/theme-default'
+import { defaultTheme } from '@vuepress/theme-default'
 import { defineUserConfig } from 'vuepress'
 
 export default defineUserConfig({
   title: 'Hello, VuePress',
 
-  theme: themeDefault({
+  theme: defaultTheme({
     logo: 'https://vuejs.org/images/logo.png',
   }),
 })
@@ -182,13 +182,13 @@ export default defineUserConfig({
 **Output**
 
 ```ts title=".vuepress/config.ts"
-import { themeDefault } from '@vuepress/theme-default'
+import { defaultTheme } from '@vuepress/theme-default'
 import { defineUserConfig } from 'vuepress'
 
 export default defineUserConfig({
   title: 'Hello, VuePress',
 
-  theme: themeDefault({
+  theme: defaultTheme({
     logo: 'https://vuejs.org/images/logo.png',
   }),
 })
@@ -208,13 +208,13 @@ You can highlight specified lines of your code blocks by adding line ranges mark
 
 ````md
 ```ts{1,7-9}
-import { themeDefault } from '@vuepress/theme-default'
+import { defaultTheme } from '@vuepress/theme-default'
 import { defineUserConfig } from 'vuepress'
 
 export default defineUserConfig({
   title: 'Hello, VuePress',
 
-  theme: themeDefault({
+  theme: defaultTheme({
     logo: 'https://vuejs.org/images/logo.png',
   }),
 })
@@ -224,13 +224,13 @@ export default defineUserConfig({
 **Output**
 
 ```ts{1,7-9}
-import { themeDefault } from '@vuepress/theme-default'
+import { defaultTheme } from '@vuepress/theme-default'
 import { defineUserConfig } from 'vuepress'
 
 export default defineUserConfig({
   title: 'Hello, VuePress',
 
-  theme: themeDefault({
+  theme: defaultTheme({
     logo: 'https://vuejs.org/images/logo.png',
   }),
 })

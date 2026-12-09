@@ -244,6 +244,32 @@ const { pageHeadTitle } = useClientData()
 - Also see:
   - [Guide > Assets > Base Helper](../guide/assets.md#base-helper)
 
+### withoutScrollRestoration
+
+- Type: `<T extends RouteLocationObject>(to: T) => Omit<T, 'state'> & { state: HistoryState }`
+
+- Details:
+
+  Create a route location that skips the default page scroll restoration for that navigation. It is useful for navigations that only synchronize URL state and should not move the viewport, such as updating the hash of an active header link. A custom `scrollBehavior` and your own scroll restoration registrations are not affected.
+
+  ::: warning
+  This helper is experimental. VuePress uses the `ScrollRestoration` plugin and the `useScrollRestoration()` composable from `vue-router/experimental` for its default page scroll restoration, so the helper may change as those APIs evolve.
+  :::
+
+- Example:
+
+```ts
+router.replace(
+  withoutScrollRestoration({
+    path: router.currentRoute.value.path,
+    hash: '#foo',
+  }),
+)
+```
+
+- Also see:
+  - [Advanced > Cookbook > Usage of Client Config > Scroll Restoration](../advanced/cookbook/usage-of-client-config.md#scroll-restoration)
+
 ## Constants
 
 There are some constants that available in the client side code.

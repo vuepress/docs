@@ -9,11 +9,11 @@ VuePress provides a default theme, which is applied to our documentation site yo
 You need to import and use it in your config file via the [theme](../reference/config.md#theme) option:
 
 ```ts
-import { themeDefault } from '@vuepress/theme-default'
+import { defaultTheme } from '@vuepress/theme-default'
 import { defineUserConfig } from 'vuepress'
 
 export default defineUserConfig({
-  theme: themeDefault({
+  theme: defaultTheme({
     // default theme config
     nav: [
       {

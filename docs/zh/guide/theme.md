@@ -9,11 +9,11 @@ VuePress 提供了一个默认主题，你当前正在浏览的文档网站就�
 你需要在你的配置文件中通过 [theme](../reference/config.md#theme) 配置项来使用它：
 
 ```ts
-import { themeDefault } from '@vuepress/theme-default'
+import { defaultTheme } from '@vuepress/theme-default'
 import { defineUserConfig } from 'vuepress'
 
 export default defineUserConfig({
-  theme: themeDefault({
+  theme: defaultTheme({
     // 默认主题配置
     nav: [
       {

@@ -244,6 +244,32 @@ const { pageHeadTitle } = useClientData()
 - 参考：
   - [指南 > 静态资源 > Base Helper](../guide/assets.md#base-helper)
 
+### withoutScrollRestoration
+
+- 类型： `<T extends RouteLocationObject>(to: T) => Omit<T, 'state'> & { state: HistoryState }`
+
+- 详情：
+
+  创建一个在该次导航中跳过默认页面滚动恢复的路由位置。它适用于只同步 URL 状态、不应移动视口的导航，例如更新当前激活标题的 hash。自定义的 `scrollBehavior` 以及你自己注册的滚动恢复不受影响。
+
+  ::: warning
+  该辅助函数是实验性的。VuePress 使用 `vue-router/experimental` 中的 `ScrollRestoration` 插件和 `useScrollRestoration()` 组合式函数来实现默认的页面滚动恢复，因此该辅助函数可能随这些 API 的演进而变化。
+  :::
+
+- 示例：
+
+```ts
+router.replace(
+  withoutScrollRestoration({
+    path: router.currentRoute.value.path,
+    hash: '#foo',
+  }),
+)
+```
+
+- 参考：
+  - [深入 > Cookbook > 客户端配置的使用方法 > 滚动恢复](../advanced/cookbook/usage-of-client-config.md#滚动恢复)
+
 ## 常量
 
 在客户端代码中有一些常量可以使用。

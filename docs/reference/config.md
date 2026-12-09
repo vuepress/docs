@@ -385,6 +385,8 @@ Since VuePress will load temp files during dev and build, the temp directory sho
 
   Since v2.0.0-rc.32, VuePress uses markdown-it v15 and `@mdit-vue` v4. markdown-it ships its own type declarations (do not install `@types/markdown-it`), deep imports from `markdown-it/lib/*` are no longer supported, and `MarkdownItEnv` has been removed in favor of augmenting `markdown-it.Env`. See [Plugin API > extendsMarkdown](./plugin-api.md#extendsmarkdown) for migration details. The `code` option has been removed as well; see [markdown.code](#markdown-code).
 
+  Since v2.0.0-rc.33, the built-in anchor and emoji extensions are provided by `@mdit/plugin-anchor` and `@mdit/plugin-emoji` instead of `markdown-it-anchor` and `markdown-it-emoji`. See [markdown.anchor](#markdown-anchor) and [markdown.emoji](#markdown-emoji) for the changes of their options.
+
 - Also see:
   - [markdown-it > Init with presets and options](https://github.com/markdown-it/markdown-it#init-with-presets-and-options)
   - [Guide > Markdown > Syntax Extensions](../guide/markdown.md#syntax-extensions)
@@ -396,9 +398,11 @@ Since VuePress will load temp files during dev and build, the temp directory sho
 - Default:
 
 ```ts
+import { headerLink } from '@mdit/plugin-anchor'
+
 const defaultOptions = {
   level: [1, 2, 3, 4, 5, 6],
-  permalink: anchorPlugin.permalink.headerLink({
+  permalink: headerLink({
     class: 'header-anchor',
     safariReaderFix: true,
   }),
@@ -407,11 +411,14 @@ const defaultOptions = {
 
 - Details:
 
-  Options for [markdown-it-anchor](https://github.com/valeriangalliat/markdown-it-anchor).
+  Options for [`@mdit/plugin-anchor`](https://mdit-plugins.github.io/anchor.html).
+
+  Since v2.0.0-rc.33, VuePress uses `@mdit/plugin-anchor` instead of `markdown-it-anchor`. The options are mostly compatible: `level`, `slugify`, `uniqueSlugStartIndex`, `tabIndex` and `permalink` keep working, and `permalink` accepts a generator such as `headerLink`, `linkInsideHeader` or `linkAfterHeader`. The plugin drops `failOnNonUnique`, and adds `slugifyWithState`, `getTokensText`, `defaultPlaceHolder` and a `callback(token, anchorInfo)` hook.
 
   Set to `false` to disable this plugin.
 
 - Also see:
+  - [`@mdit/plugin-anchor` > Options](https://mdit-plugins.github.io/anchor.html#options)
   - [Guide > Markdown > Syntax Extensions > Header Anchors](../guide/markdown.md#header-anchors)
 
 ### markdown.assets
@@ -486,11 +493,18 @@ You should not configure it unless you understand what it is for.
 
 - Details:
 
-  Options for [markdown-it-emoji](https://github.com/markdown-it/markdown-it-emoji).
+  Options for [`@mdit/plugin-emoji`](https://mdit-plugins.github.io/emoji.html).
+
+  Since v2.0.0-rc.33, VuePress uses `@mdit/plugin-emoji` instead of `markdown-it-emoji`. It accepts the following options:
+
+  - `definitions`: the emoji definitions, a record mapping emoji names to emojis. It replaces the former `defs` option.
+  - `enabled`: the emoji names to render. If it is not specified, all emojis in `definitions` are rendered.
+  - `shortcuts`: the shortcut phrases of the emojis.
 
   Set to `false` to disable this plugin.
 
 - Also see:
+  - [`@mdit/plugin-emoji` > Options](https://mdit-plugins.github.io/emoji.html#options)
   - [Guide > Markdown > Syntax Extensions > Emoji](../guide/markdown.md#emoji)
 
 ### markdown.frontmatter

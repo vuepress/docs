@@ -107,7 +107,18 @@ export default defineClientConfig({
 
 由于路由不再使用 `scrollBehavior` 选项，在 `enhance` 函数中设置 `router.options.scrollBehavior` 不再有任何效果。如果你的主题或插件读取或包装了它（例如，希望等到页面过渡动画结束后再滚动），请迁移到 `useScrollRestoration` 并设置 `manual: true` ，在你的内容准备完毕后再调用返回的 `scroll()` ；或者在 [onContentUpdated](../../reference/client-api.md#oncontentupdated) Hook 中手动滚动。
 
-该实验性 API 需要 vue-router `^5.4.0` ，这也是 VuePress 2.0.0-rc.32 的依赖版本范围。使用它的主题和插件应该将 `vue-router` 声明为 peer 依赖。
+自 v2.0.0-rc.33 起，你还可以在单次导航中跳过默认的滚动恢复，例如只在更新当前激活标题的 hash 时不移动视口。使用 [`withoutScrollRestoration`](../../reference/client-api.md#withoutscrollrestoration) 包装目标路由位置即可：
+
+```ts
+router.replace(
+  withoutScrollRestoration({
+    path: router.currentRoute.value.path,
+    hash: '#foo',
+  }),
+)
+```
+
+该实验性 API 需要 vue-router `^5.5.1` ，这也是 VuePress 2.0.0-rc.33 的依赖版本范围。使用它的主题和插件应该将 `vue-router` 声明为 peer 依赖。
 
 ## setup
 

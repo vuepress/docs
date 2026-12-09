@@ -1,8 +1,8 @@
-import type { DefaultTheme } from '@vuepress/theme-default'
+import type { NavItem } from '@vuepress/theme-default'
 
 import { VERSION } from '../meta.js'
 
-export const navbarEn: DefaultTheme.NavItem[] = [
+export const navbarEn: NavItem[] = [
   {
     text: 'Guide',
     items: [

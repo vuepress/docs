@@ -1,6 +1,6 @@
-import type { DefaultTheme } from '@vuepress/theme-default'
+import type { Sidebar } from '@vuepress/theme-default'
 
-export const sidebarEn: DefaultTheme.Sidebar = {
+export const sidebarEn: Sidebar = {
   '/guide/': [
     {
       text: 'Guide',
@@ -46,7 +46,8 @@ export const sidebarEn: DefaultTheme.Sidebar = {
   '/reference/': [
     {
       text: 'Core',
-      collapsed: false,
+      collapsible: true,
+      expanded: true,
       items: [
         { link: '/reference/cli.md' },
         { link: '/reference/config.md' },

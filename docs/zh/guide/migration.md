@@ -87,11 +87,11 @@ npm i -D @vuepress/theme-default@next
 -   },
 - }
 
-+ import { themeDefault } from '@vuepress/theme-default'
++ import { defaultTheme } from '@vuepress/theme-default'
 + import { defineUserConfig } from 'vuepress'
 +
 + export default defineUserConfig({
-+   theme: themeDefault({
++   theme: defaultTheme({
 +     // 默认主题配置
 +   })
 + })
@@ -421,6 +421,8 @@ v1 的主题和插件和 v2 并不兼容。
 - `MarkdownItEnv` 类型被移除了。请改为扩展 `markdown-it.Env` （VuePress 已经扩展了 `base` 、`filePath` 、`filePathRelative` 、`importedFiles` 和 `links` ），或者使用 `vuepress/markdown` 导出的 `MarkdownEnv` 类型。
 - `@mdit-vue` v4 的插件和主题应使用自带的 markdown-it 类型。
 
+自 v2.0.0-rc.33 起，内置的标题锚点与 Emoji 扩展改由 `@mdit/plugin-anchor` 和 `@mdit/plugin-emoji` 提供，不再使用 `markdown-it-anchor` 与 `markdown-it-emoji`。这些包不再作为间接依赖安装，如果你直接导入了它们，请将它们添加到自己的依赖中；选项的变化请参考 [markdown.anchor](../reference/config.md#markdown-anchor) 和 [markdown.emoji](../reference/config.md#markdown-emoji)。
+
 参考 [插件 API > extendsMarkdown](../reference/plugin-api.md#extendsmarkdown) 。
 
 ## 给主题作者
@@ -441,7 +443,7 @@ v1 的主题和插件和 v2 并不兼容。
 - Stylus 不再是默认的 CSS 预处理器，并且 Stylus 调色板系统不再被默认支持。如果你仍然想要使用和 v1 类似的调色板系统，可以使用 [@vuepress/plugin-palette](https://ecosystem.vuejs.press/zh/plugins/palette.html) 。
 - 由 Prism.js 提供的 Markdown 代码块的语法高亮不再被默认支持。你可以选择使用 [@vuepress/plugin-prismjs][prismjs] 或 [@vuepress/plugin-shiki][shiki] ，或者用你自己的方式实现语法高亮。
 - 考虑到可扩展性， `this.$site.pages` 不再可用。查看 [深入 > Cookbook > 解析路由](../advanced/cookbook/resolving-routes.md) 了解如何在 v2 中获取页面的数据。
-- 路由不再设置 `scrollBehavior` 。VuePress 使用 vue-router 的实验性 [ScrollRestoration](https://router.vuejs.org/zh/experimental/scroll-restoration.html) 插件以及 `vue-router/experimental` 中的 `useScrollRestoration` 来恢复滚动位置（需要 vue-router `^5.4.0` ）。如果你的主题读取或包装了 `router.options.scrollBehavior` ，请迁移到 `useScrollRestoration` ，参考 [深入 > Cookbook > 客户端配置的使用方法 > 滚动恢复](../advanced/cookbook/usage-of-client-config.md#滚动恢复) 。
+- 路由不再设置 `scrollBehavior` 。VuePress 使用 vue-router 的实验性 [ScrollRestoration](https://router.vuejs.org/zh/experimental/scroll-restoration.html) 插件以及 `vue-router/experimental` 中的 `useScrollRestoration` 来恢复滚动位置（需要 vue-router `^5.5.1` ）。如果你的主题读取或包装了 `router.options.scrollBehavior` ，请迁移到 `useScrollRestoration` ，参考 [深入 > Cookbook > 客户端配置的使用方法 > 滚动恢复](../advanced/cookbook/usage-of-client-config.md#滚动恢复) 。
 
 你可以参考 [深入 > 开发主题](../advanced/theme.md) 来了解如何开发一个 v2 主题。
 

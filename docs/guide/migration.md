@@ -87,11 +87,11 @@ npm i -D @vuepress/theme-default@next
 -   },
 - }
 
-+ import { themeDefault } from '@vuepress/theme-default'
++ import { defaultTheme } from '@vuepress/theme-default'
 + import { defineUserConfig } from 'vuepress'
 +
 + export default defineUserConfig({
-+   theme: themeDefault({
++   theme: defaultTheme({
 +     // default theme config
 +   }),
 + })
@@ -421,6 +421,8 @@ Since v2.0.0-rc.32, VuePress is bundled with markdown-it v15 and `@mdit-vue` v4.
 - The `MarkdownItEnv` type has been removed. Augment `markdown-it.Env` instead (VuePress already augments it with `base`, `filePath`, `filePathRelative`, `importedFiles` and `links`), or use the `MarkdownEnv` type exported from `vuepress/markdown`.
 - Plugins and themes of `@mdit-vue` v4 should use the bundled markdown-it types.
 
+Since v2.0.0-rc.33, the built-in anchor and emoji extensions are provided by `@mdit/plugin-anchor` and `@mdit/plugin-emoji` instead of `markdown-it-anchor` and `markdown-it-emoji`. Those packages are no longer installed transitively, so add them to your own dependencies if you import them directly, and check [markdown.anchor](../reference/config.md#markdown-anchor) and [markdown.emoji](../reference/config.md#markdown-emoji) for the changes of their options.
+
 See [Plugin API > extendsMarkdown](../reference/plugin-api.md#extendsmarkdown).
 
 ## For Theme Authors
@@ -439,7 +441,7 @@ Some major breaking changes:
 - Stylus is no longer the default CSS pre-processor, and the stylus palette system is not embedded. If you still want to use similar palette system as v1, [@vuepress/plugin-palette](https://ecosystem.vuejs.press/plugins/development/palette.html) may help.
 - Markdown code blocks syntax highlighting by Prism.js is not embedded by default. You can use either [@vuepress/plugin-prismjs][prismjs] or [@vuepress/plugin-shiki][shiki], or implement syntax highlighting in your own way.
 - For scalability concerns, `this.$site.pages` is not available any more. See [Advanced > Cookbook > Resolving Routes](../advanced/cookbook/resolving-routes.md) for how to retrieve pages data in v2.
-- The router does not set `scrollBehavior` anymore. VuePress uses the experimental [ScrollRestoration](https://router.vuejs.org/experimental/scroll-restoration.html) plugin of vue-router and `useScrollRestoration` from `vue-router/experimental` to restore scroll positions (vue-router `^5.4.0` is required). If your theme reads or wraps `router.options.scrollBehavior`, migrate to `useScrollRestoration`, see [Advanced > Cookbook > Usage of Client Config > Scroll Restoration](../advanced/cookbook/usage-of-client-config.md#scroll-restoration).
+- The router does not set `scrollBehavior` anymore. VuePress uses the experimental [ScrollRestoration](https://router.vuejs.org/experimental/scroll-restoration.html) plugin of vue-router and `useScrollRestoration` from `vue-router/experimental` to restore scroll positions (vue-router `^5.5.1` is required). If your theme reads or wraps `router.options.scrollBehavior`, migrate to `useScrollRestoration`, see [Advanced > Cookbook > Usage of Client Config > Scroll Restoration](../advanced/cookbook/usage-of-client-config.md#scroll-restoration).
 
 For more detailed guide about how to write a theme in v2, see [Advanced > Writing a Theme](../advanced/theme.md).
 

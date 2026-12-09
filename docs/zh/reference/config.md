@@ -384,6 +384,8 @@ VuePress 在开发和构建时会加载临时文件，因此临时文件目录�
 
   自 v2.0.0-rc.32 起，VuePress 使用 markdown-it v15 和 `@mdit-vue` v4。 markdown-it 自带类型声明（请不要安装 `@types/markdown-it`），不再支持从 `markdown-it/lib/*` 深层导入，同时 `MarkdownItEnv` 已被移除，改为扩展 `markdown-it.Env` 。迁移细节请参考 [插件 API > extendsMarkdown](./plugin-api.md#extendsmarkdown)。此外， `code` 配置项也已被移除，请参考 [markdown.code](#markdown-code)。
 
+  自 v2.0.0-rc.33 起，内置的标题锚点与 Emoji 扩展改由 `@mdit/plugin-anchor` 和 `@mdit/plugin-emoji` 提供，不再使用 `markdown-it-anchor` 与 `markdown-it-emoji`。选项的变化请参考 [markdown.anchor](#markdown-anchor) 和 [markdown.emoji](#markdown-emoji)。
+
 - 参考：
   - [markdown-it > Init with presets and options](https://github.com/markdown-it/markdown-it#init-with-presets-and-options)
   - [指南 > Markdown > 语法扩展](../guide/markdown.md#语法扩展)
@@ -395,9 +397,11 @@ VuePress 在开发和构建时会加载临时文件，因此临时文件目录�
 - 默认值：
 
 ```ts
+import { headerLink } from '@mdit/plugin-anchor'
+
 const defaultOptions = {
   level: [1, 2, 3, 4, 5, 6],
-  permalink: anchorPlugin.permalink.headerLink({
+  permalink: headerLink({
     class: 'header-anchor',
     safariReaderFix: true,
   }),
@@ -406,11 +410,14 @@ const defaultOptions = {
 
 - 详情：
 
-  [markdown-it-anchor](https://github.com/valeriangalliat/markdown-it-anchor) 的配置项。
+  [`@mdit/plugin-anchor`](https://mdit-plugins.github.io/anchor.html) 的配置项。
+
+  自 v2.0.0-rc.33 起，VuePress 使用 `@mdit/plugin-anchor` 替代 `markdown-it-anchor`。选项基本兼容：`level`、`slugify`、`uniqueSlugStartIndex`、`tabIndex` 和 `permalink` 的用法不变，`permalink` 可以传入 `headerLink`、`linkInsideHeader` 或 `linkAfterHeader` 等永久链接生成函数。该插件移除了 `failOnNonUnique`，并新增了 `slugifyWithState`、`getTokensText`、`defaultPlaceHolder` 以及 `callback(token, anchorInfo)` 钩子。
 
   设置为 `false` 可以禁用该插件。
 
 - 参考：
+  - [`@mdit/plugin-anchor` > 选项](https://mdit-plugins.github.io/anchor.html#options)
   - [指南 > Markdown > 语法扩展 > 标题锚点](../guide/markdown.md#标题锚点)
 
 ### markdown.assets
@@ -485,11 +492,18 @@ const defaultOptions = {
 
 - 详情：
 
-  [markdown-it-emoji](https://github.com/markdown-it/markdown-it-emoji) 的配置项。
+  [`@mdit/plugin-emoji`](https://mdit-plugins.github.io/emoji.html) 的配置项。
+
+  自 v2.0.0-rc.33 起，VuePress 使用 `@mdit/plugin-emoji` 替代 `markdown-it-emoji`。它支持以下选项：
+
+  - `definitions`：Emoji 定义，即把 Emoji 名称映射到 Emoji 字符的记录。它替代了原来的 `defs` 选项。
+  - `enabled`：需要渲染的 Emoji 名称。如果不指定，则 `definitions` 中的所有 Emoji 都会被渲染。
+  - `shortcuts`：Emoji 的快捷短语。
 
   设置为 `false` 可以禁用该插件。
 
 - 参考：
+  - [`@mdit/plugin-emoji` > 选项](https://mdit-plugins.github.io/emoji.html#options)
   - [指南 > Markdown > 语法扩展 > Emoji](../guide/markdown.md#emoji)
 
 ### markdown.frontmatter

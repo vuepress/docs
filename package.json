@@ -24,16 +24,16 @@
     "release:version": "bumpp"
   },
   "dependencies": {
-    "@vuepress/bundler-rspack": "2.0.0-rc.32",
-    "@vuepress/bundler-vite": "2.0.0-rc.32",
-    "@vuepress/bundler-webpack": "2.0.0-rc.32",
-    "@vuepress/plugin-docsearch": "2.0.0-rc.141",
-    "@vuepress/plugin-google-analytics": "2.0.0-rc.138",
-    "@vuepress/plugin-register-components": "2.0.0-rc.138",
-    "@vuepress/theme-default": "2.0.0-rc.141",
+    "@vuepress/bundler-rspack": "2.0.0-rc.33",
+    "@vuepress/bundler-vite": "2.0.0-rc.33",
+    "@vuepress/bundler-webpack": "2.0.0-rc.33",
+    "@vuepress/plugin-docsearch": "2.0.0-rc.144",
+    "@vuepress/plugin-google-analytics": "2.0.0-rc.144",
+    "@vuepress/plugin-register-components": "2.0.0-rc.143",
+    "@vuepress/theme-default": "2.0.0-rc.144",
     "http-server": "^14.1.1",
-    "vue": "^3.5.46",
-    "vuepress": "2.0.0-rc.32"
+    "vue": "^3.5.47",
+    "vuepress": "2.0.0-rc.33"
   },
   "devDependencies": {
     "@iconify-json/mdi": "^1.2.3",
@@ -44,14 +44,14 @@
     "iconify-icon": "^3.0.5",
     "nano-staged": "^1.0.2",
     "oxc-config-hope": "^0.3.15",
-    "oxfmt": "^0.79.0",
-    "oxlint": "^1.94.0",
-    "oxlint-tsgolint": "^7.0.2008",
+    "oxfmt": "^0.82.0",
+    "oxlint": "^1.97.0",
+    "oxlint-tsgolint": "^7.0.2009",
     "rimraf": "^6.1.4",
     "tsconfig-vuepress": "^7.0.0",
     "typescript": "^6.0.3",
     "unrun": "^0.3.1",
-    "vue-tsc": "^3.3.14"
+    "vue-tsc": "^3.4.1"
   },
   "nano-staged": {
     "**/*": "oxfmt --no-error-on-unmatched-pattern",

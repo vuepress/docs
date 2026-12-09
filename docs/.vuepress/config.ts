@@ -7,7 +7,7 @@ import { webpackBundler } from '@vuepress/bundler-webpack'
 import { docsearchPlugin } from '@vuepress/plugin-docsearch'
 import { googleAnalyticsPlugin } from '@vuepress/plugin-google-analytics'
 import { registerComponentsPlugin } from '@vuepress/plugin-register-components'
-import { themeDefault } from '@vuepress/theme-default'
+import { defaultTheme } from '@vuepress/theme-default'
 import { defineUserConfig } from 'vuepress'
 import type { Bundler } from 'vuepress/core'
 import { getDirname, path } from 'vuepress/utils'
@@ -64,7 +64,7 @@ export default defineUserConfig({
   bundler: createBundler(),
 
   // configure default theme
-  theme: themeDefault({
+  theme: defaultTheme({
     hostname: 'https://vuepress.vuejs.org',
     logo: '/images/hero.png',
 
@@ -78,10 +78,8 @@ export default defineUserConfig({
        */
       '/': {
         label: 'English',
-        lang: 'en-US',
-        link: '/',
         // nav
-        nav: navbarEn,
+        navbar: navbarEn,
         // sidebar
         sidebar: sidebarEn,
         // page meta
@@ -100,10 +98,8 @@ export default defineUserConfig({
        */
       '/zh/': {
         label: '简体中文',
-        lang: 'zh-CN',
-        link: '/zh/',
         // nav
-        nav: navbarZh,
+        navbar: navbarZh,
         // sidebar
         sidebar: sidebarZh,
         // page meta

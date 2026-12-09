@@ -22,7 +22,7 @@ VuePress 会使用 [markdown-it](https://github.com/markdown-it/markdown-it) 来
 你可能已经注意到，当你把鼠标放在各个章节的标题上时，会显示出一个 `¶` 锚点。这意味着点击标题就可以直接跳转到对应章节。
 
 ::: tip
-标题锚点扩展由 [markdown-it-anchor](https://github.com/valeriangalliat/markdown-it-anchor) 支持。
+自 v2.0.0-rc.33 起，标题锚点扩展由 [@mdit/plugin-anchor](https://mdit-plugins.github.io/anchor.html) 提供支持。
 
 配置参考： [markdown.anchor](../reference/config.md#markdown-anchor)
 :::
@@ -126,7 +126,7 @@ VuePress 2 已经发布 :tada: ！
 VuePress 2 已经发布 :tada: ！
 
 ::: tip
-Emoji 扩展由 [markdown-it-emoji](https://github.com/markdown-it/markdown-it-emoji) 支持。
+自 v2.0.0-rc.33 起，Emoji 扩展由 [@mdit/plugin-emoji](https://mdit-plugins.github.io/emoji.html) 提供支持。
 
 配置参考： [markdown.emoji](../reference/config.md#markdown-emoji)
 :::
@@ -167,13 +167,13 @@ Emoji 扩展由 [markdown-it-emoji](https://github.com/markdown-it/markdown-it-e
 
 ````md
 ```ts title=".vuepress/config.ts"
-import { themeDefault } from '@vuepress/theme-default'
+import { defaultTheme } from '@vuepress/theme-default'
 import { defineUserConfig } from 'vuepress'
 
 export default defineUserConfig({
   title: '你好， VuePress',
 
-  theme: themeDefault({
+  theme: defaultTheme({
     logo: 'https://vuejs.org/images/logo.png',
   }),
 })
@@ -183,13 +183,13 @@ export default defineUserConfig({
 **输出**
 
 ```ts title=".vuepress/config.ts"
-import { themeDefault } from '@vuepress/theme-default'
+import { defaultTheme } from '@vuepress/theme-default'
 import { defineUserConfig } from 'vuepress'
 
 export default defineUserConfig({
   title: '你好， VuePress',
 
-  theme: themeDefault({
+  theme: defaultTheme({
     logo: 'https://vuejs.org/images/logo.png',
   }),
 })
@@ -209,13 +209,13 @@ export default defineUserConfig({
 
 ````md
 ```ts{1,7-9}
-import { themeDefault } from '@vuepress/theme-default'
+import { defaultTheme } from '@vuepress/theme-default'
 import { defineUserConfig } from 'vuepress'
 
 export default defineUserConfig({
   title: '你好， VuePress',
 
-  theme: themeDefault({
+  theme: defaultTheme({
     logo: 'https://vuejs.org/images/logo.png',
   }),
 })
@@ -225,13 +225,13 @@ export default defineUserConfig({
 **输出**
 
 ```ts{1,7-9}
-import { themeDefault } from '@vuepress/theme-default'
+import { defaultTheme } from '@vuepress/theme-default'
 import { defineUserConfig } from 'vuepress'
 
 export default defineUserConfig({
   title: '你好， VuePress',
 
-  theme: themeDefault({
+  theme: defaultTheme({
     logo: 'https://vuejs.org/images/logo.png',
   }),
 })

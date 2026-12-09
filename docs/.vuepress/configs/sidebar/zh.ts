@@ -1,6 +1,6 @@
-import type { DefaultTheme } from '@vuepress/theme-default'
+import type { Sidebar } from '@vuepress/theme-default'
 
-export const sidebarZh: DefaultTheme.Sidebar = {
+export const sidebarZh: Sidebar = {
   '/zh/guide/': [
     {
       text: '指南',
@@ -46,7 +46,8 @@ export const sidebarZh: DefaultTheme.Sidebar = {
   '/zh/reference/': [
     {
       text: '核心',
-      collapsed: false,
+      collapsible: true,
+      expanded: true,
       items: [
         { link: '/zh/reference/cli.md' },
         { link: '/zh/reference/config.md' },

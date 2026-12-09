@@ -255,7 +255,9 @@ export default {
 
   markdown-it 现在自带类型声明，请不要安装 `@types/markdown-it` 。不再支持从 `markdown-it/lib/*` 深层导入，请改用 `Markdown()` 构造函数及其静态成员。 `@mdit-vue/types` 中的 `MarkdownItEnv` 已被移除：请扩展 `markdown-it.Env` （VuePress 已经在该接口中声明了 `base` 、 `filePath` 、 `filePathRelative` 、 `importedFiles` 和 `links`），或使用 `@vuepress/markdown` 导出的 `MarkdownEnv` 类型。 `@mdit-vue` v4 的插件应使用 `@mdit-vue/types` 中的 `MarkdownItPlugin<Options>` 类型。
 
-  markdown-it v15 还将 linkify-it 升级到了 v6，不再默认启用模糊链接。因此下面的 `md.linkify.set({ fuzzyEmail: false })` 只在你希望显式声明时才需要。
+  自 v2.0.0-rc.33 起，内置的标题锚点与 Emoji 扩展由 `@mdit/plugin-anchor` 和 `@mdit/plugin-emoji` 提供。
+
+markdown-it v15 还将 linkify-it 升级到了 v6，不再默认启用模糊链接。因此下面的 `md.linkify.set({ fuzzyEmail: false })` 只在你希望显式声明时才需要。
 
 - 示例：
 

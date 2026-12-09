@@ -255,7 +255,9 @@ export default {
 
   markdown-it ships with its own type declarations now, so do not install `@types/markdown-it`. Deep imports from `markdown-it/lib/*` are no longer supported — use the `Markdown()` constructor and its static members instead. `MarkdownItEnv` from `@mdit-vue/types` has been removed: augment `markdown-it.Env` (VuePress already declares `base`, `filePath`, `filePathRelative`, `importedFiles` and `links` there), or use the `MarkdownEnv` type exported by `@vuepress/markdown`. Plugins for `@mdit-vue` v4 should use the `MarkdownItPlugin<Options>` type from `@mdit-vue/types`.
 
-  markdown-it v15 also upgrades linkify-it to v6, which no longer enables fuzzy links by default. The `md.linkify.set({ fuzzyEmail: false })` call below is therefore only needed if you want to be explicit.
+  Since v2.0.0-rc.33, the built-in anchor and emoji extensions are powered by `@mdit/plugin-anchor` and `@mdit/plugin-emoji`.
+
+markdown-it v15 also upgrades linkify-it to v6, which no longer enables fuzzy links by default. The `md.linkify.set({ fuzzyEmail: false })` call below is therefore only needed if you want to be explicit.
 
 - Example:
 

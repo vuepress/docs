@@ -20,6 +20,3 @@ trustPolicyIgnoreAfter: 720
 trustPolicyExcludePrune: true
 patchedDependencies:
   tsconfig-vuepress@7.0.0: patches/tsconfig-vuepress@7.0.0.patch
-overrides:
-  '@types/node': 24.12.4
-  '@types/body-parser': ^1.19.6

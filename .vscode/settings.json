@@ -10,6 +10,7 @@
   "[markdown]": {
     "files.trimTrailingWhitespace": false
   },
+  "js/ts.contentMappers.enabled": true,
   "js/ts.tsdk.path": "node_modules/typescript/lib",
   "cSpell.words": [
     "bumpp",

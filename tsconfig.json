@@ -9,5 +9,15 @@
     "skipLibCheck": true
   },
   "include": ["**/.vuepress/**/*", "*.config.ts", "scripts/**/*"],
-  "exclude": ["node_modules", ".cache", ".temp", "dist"]
+  "exclude": ["node_modules", ".cache", ".temp", "dist"],
+  "contentMappers": [
+    {
+      "package": "@vue/content-mapper",
+      "extensions": [".vue"],
+      "include": ["docs/.vuepress/**/*"],
+      "options": {
+        "target": 3.5
+      }
+    }
+  ]
 }

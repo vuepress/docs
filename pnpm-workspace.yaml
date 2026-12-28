@@ -8,6 +8,12 @@ allowBuilds:
 minimumReleaseAgeExclude:
   - '@vuepress/*'
   - vuepress
+  - '@mr-hope/verify-commit-message@0.1.2'
+  - '@oxfmt/*'
+  - '@oxlint/*'
+  - oxc-config-hope@0.3.16
+  - oxfmt
+  - oxlint
 minimumReleaseAgeExcludePrune: true
 trustPolicy: no-downgrade
 trustPolicyIgnoreAfter: 720

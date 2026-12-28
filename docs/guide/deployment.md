@@ -231,3 +231,9 @@ You should disable Pretty URLs in the "Site Configuration" → "Build & Deploy" 
 ## CloudRay
 
 See [Deploy Your VuePress Site With CloudRay](https://cloudray.io/articles/how-to-deploy-your-vuepress-site)
+
+## Gregale
+
+For a site served under a subpath, match the directory in the container to your [base](../reference/config.md#base). For example, with `base: '/manual/'` and a web root of `/srv`, copy the contents of `docs/.vuepress/dist/` to `/srv/manual/`.
+
+See [Deploy VuePress under a subpath on Gregale](https://gregale.dev/articles/deploy-vuepress-on-gregale) for the build and server configuration.
